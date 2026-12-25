@@ -1,0 +1,12 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Estúdio · retorno do login</title>
+<!-- Recebe o retorno do login da Meta e repassa ao painel local (localhost:4310).
+     O code só vira token no painel, com o App Secret; esta página não guarda nada. -->
+<body style="font:16px system-ui;padding:40px">
+<p id="m">Voltando para o painel…</p>
+<script>
+  var destino = 'http://localhost:4310/instagram/retorno' + location.search;
+  if (location.search.indexOf('state=') < 0) document.getElementById('m').textContent = 'Nada para repassar.';
+  else location.replace(destino);
+</script>
