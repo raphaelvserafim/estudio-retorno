@@ -1,0 +1,11 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Estúdio · retorno do login (TikTok)</title>
+<!-- Recebe o retorno do login do TikTok e repassa ao painel local (localhost:4310).
+     O code só vira token no painel, com o Client Secret; esta página não guarda nada. -->
+<body style="font:16px system-ui;padding:40px">
+<p id="m">Voltando para o painel…</p>
+<script>
+  if (location.search.indexOf('state=') < 0) document.getElementById('m').textContent = 'Nada para repassar.';
+  else location.replace('http://localhost:4310/tiktok/retorno' + location.search);
+</script>
